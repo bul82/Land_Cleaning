@@ -168,6 +168,23 @@ h1 {
     font-size: 1.5rem;
 }
 
+.hero-photo {
+    margin-top: 2rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(14, 165, 233, 0.14);
+    box-shadow: var(--shadow);
+    background: white;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+}
+
 /* Calculator Card */
 .calc-card {
     background: var(--card-bg);
