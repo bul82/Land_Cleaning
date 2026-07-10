@@ -572,79 +572,137 @@ h1 {
 }
 
 /* Preloader styling */
-.preloader {
+.cleaning-preloader {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #ffffff;
+    inset: 0;
+    background: #f8f5ef;
     z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    place-items: center;
     transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
-.preloader-content {
-    text-align: center;
-}
-
-.preloader-line {
-    width: 200px;
-    height: 3px;
-    background: #e2e8f0;
-    margin: 0 auto 1.5rem auto;
+.cleaning-preloader__stage {
     position: relative;
-    overflow: hidden;
-    border-radius: 4px;
+    width: min(520px, 82vw);
+    height: 280px;
 }
 
-.preloader-line::after {
-    content: '';
+.cleaning-preloader__surface {
     position: absolute;
-    left: -100%;
-    top: 0;
-    height: 100%;
-    width: 100%;
-    background: var(--primary);
-    animation: wipe 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.preloader-checkmark {
-    font-size: 2.5rem;
+    inset: 54px 0 78px;
+    overflow: hidden;
+    border-radius: 22px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(239, 233, 224, 0.78)),
+        radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.9), transparent 38%);
+    box-shadow:
+        0 28px 70px rgba(72, 60, 48, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     opacity: 0;
-    transform: scale(0.5);
-    animation: showCheck 0.4s ease 0.8s forwards;
-    margin-bottom: 0.5rem;
+    animation: cleaningSurfaceIn 0.35s ease forwards;
 }
 
-.preloader-text {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-muted);
+.cleaning-preloader__sweep {
+    position: absolute;
+    top: -20%;
+    left: -45%;
+    width: 34%;
+    height: 140%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.82), transparent);
+    transform: skewX(-18deg);
+    animation: cleaningSweep 0.7s 0.25s ease forwards;
+}
+
+.cleaning-preloader__card {
+    position: absolute;
+    left: 50%;
+    top: 112px;
+    min-width: 210px;
+    padding: 18px 22px;
+    border: 1px solid rgba(190, 180, 166, 0.46);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 18px 40px rgba(72, 60, 48, 0.12);
+    transform: translate(-50%, 18px);
     opacity: 0;
-    animation: fadeInText 0.4s ease 0.4s forwards;
+    animation: cleaningCardIn 0.34s 0.62s ease forwards;
 }
 
-.preloader.fade-out {
+.cleaning-preloader__kicker {
+    display: block;
+    color: #b61919;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.cleaning-preloader__label {
+    display: block;
+    margin-top: 5px;
+    color: #282420;
+    font-size: 15px;
+}
+
+.cleaning-preloader__check {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    width: 30px;
+    height: 30px;
+}
+
+.cleaning-preloader__check path {
+    fill: none;
+    stroke: #b61919;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 42;
+    stroke-dashoffset: 42;
+    animation: cleaningCheck 0.35s 0.88s ease forwards;
+}
+
+.cleaning-preloader__text {
+    position: absolute;
+    right: 0;
+    bottom: 26px;
+    left: 0;
+    color: #6f6a63;
+    font-size: 15px;
+    text-align: center;
+    opacity: 0;
+    animation: cleaningText 0.32s 0.78s ease forwards;
+}
+
+.cleaning-preloader.is-hidden {
     opacity: 0;
     visibility: hidden;
 }
 
-@keyframes wipe {
-    0% { left: -100%; }
-    100% { left: 0%; }
+@keyframes cleaningSurfaceIn {
+    to { opacity: 1; }
 }
 
-@keyframes showCheck {
-    0% { opacity: 0; transform: scale(0.5); }
-    100% { opacity: 1; transform: scale(1); }
+@keyframes cleaningSweep {
+    from { left: -45%; }
+    to { left: 118%; }
 }
 
-@keyframes fadeInText {
-    0% { opacity: 0; }
-    100% { opacity: 0.8; }
+@keyframes cleaningCardIn {
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes cleaningCheck {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes cleaningText {
+    to { opacity: 1; }
 }
 
 /* Responsive */

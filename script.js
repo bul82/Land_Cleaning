@@ -18,14 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // Initialize calculator
     calculatePrice();
 
-    // Preloader handler
-    const preloader = document.getElementById("preloader");
-    if (preloader) {
-        setTimeout(() => {
-            preloader.classList.add("fade-out");
-        }, 1500);
-    }
-
     // Facility Type Selection Handler
     roomButtons.forEach(btn => {
         btn.addEventListener("click", () => {
@@ -166,4 +158,14 @@ document.addEventListener("DOMContentLoaded", () => {
             submitBtn.textContent = originalBtnText;
         });
     });
+});
+
+window.addEventListener("load", () => {
+    const preloader = document.getElementById("cleaningPreloader");
+    if (!preloader) return;
+
+    setTimeout(() => {
+        preloader.classList.add("is-hidden");
+        setTimeout(() => preloader.remove(), 500);
+    }, 1350);
 });

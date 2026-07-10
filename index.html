@@ -16,11 +16,19 @@
 </head>
 <body>
     <!-- Preloader -->
-    <div id="preloader" class="preloader">
-        <div class="preloader-content">
-            <div class="preloader-line"></div>
-            <div class="preloader-checkmark">✨</div>
-            <div class="preloader-text">Проверяем чистоту...</div>
+    <div id="cleaningPreloader" class="cleaning-preloader">
+        <div class="cleaning-preloader__stage">
+            <div class="cleaning-preloader__surface">
+                <div class="cleaning-preloader__sweep"></div>
+            </div>
+            <div class="cleaning-preloader__card">
+                <span class="cleaning-preloader__kicker">SLA</span>
+                <span class="cleaning-preloader__label">Контроль качества</span>
+                <svg class="cleaning-preloader__check" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M10 21 L17 28 L31 12"></path>
+                </svg>
+            </div>
+            <div class="cleaning-preloader__text">Проверяем чистоту…</div>
         </div>
     </div>
 
