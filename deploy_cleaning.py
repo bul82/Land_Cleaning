@@ -57,7 +57,7 @@ def deploy():
         local_images = os.path.join(LOCAL_DIR, "assets", "images")
         if os.path.exists(local_images):
             for f in os.listdir(local_images):
-                if f.endswith((".jpg", ".png", ".webp", ".avif")):
+                if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".avif")):
                     local_path = os.path.join(local_images, f)
                     remote_path = f"{remote_release_dir}/assets/images/{f}"
                     print(f"Uploading image asset: assets/images/{f}")
