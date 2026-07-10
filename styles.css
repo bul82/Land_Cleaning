@@ -414,6 +414,12 @@ h1 {
     box-shadow: 0 0 0 3px var(--primary-light);
 }
 
+.textarea-input {
+    min-height: 96px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
 /* Agreement Checkbox */
 .form-agreement {
     display: flex;
@@ -639,39 +645,6 @@ h1 {
 @keyframes fadeInText {
     0% { opacity: 0; }
     100% { opacity: 0.8; }
-}
-
-/* File upload styling */
-.file-upload-label {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: 2px dashed rgba(14, 165, 233, 0.25);
-    border-radius: var(--radius-md);
-    padding: 1.2rem;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.5);
-    transition: var(--transition);
-    text-align: center;
-    margin-bottom: 0.5rem;
-}
-
-.file-upload-label:hover {
-    border-color: var(--primary);
-    background: var(--primary-light);
-}
-
-.upload-icon {
-    font-size: 1.5rem;
-    margin-bottom: 0.25rem;
-}
-
-.upload-text {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    transition: var(--transition);
 }
 
 /* Responsive */

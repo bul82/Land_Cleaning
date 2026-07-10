@@ -51,21 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
         cb.addEventListener("change", calculatePrice);
     });
 
-    // File Input Handler
-    const fileInput = document.getElementById("objectPhoto");
-    const uploadText = document.getElementById("uploadText");
-    if (fileInput && uploadText) {
-        fileInput.addEventListener("change", (e) => {
-            if (e.target.files.length > 0) {
-                uploadText.textContent = `Выбран файл: ${e.target.files[0].name}`;
-                uploadText.style.color = "var(--primary-hover)";
-            } else {
-                uploadText.textContent = "Прикрепить фото/видео (для точной сметы)";
-                uploadText.style.color = "var(--text-muted)";
-            }
-        });
-    }
-
     // Calculate Price Logic
     function calculatePrice() {
         // Base rate based on object type
@@ -115,6 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedOption = cleanType.options[cleanType.selectedIndex].text;
         const area = areaRange.value;
         const price = totalPriceEl.textContent;
+        const objectDetails = form.details.value.trim();
 
         // Collect checked extras
         const extrasList = [];
@@ -132,13 +118,12 @@ document.addEventListener("DOMContentLoaded", () => {
         else if (selectedObject === "warehouse") objectName = "Склад";
 
         const selectedFreqText = cleanFrequency.options[cleanFrequency.selectedIndex].text;
-        const fileAttached = fileInput && fileInput.files.length > 0 ? fileInput.files[0].name : "Нет";
 
         const message = 
             `Заказ клининга для бизнеса: ${selectedOption}\n` +
             `Параметры: ${objectName}, ${area} м², ${selectedFreqText}\n` +
             `Дополнительно: ${extrasStr}\n` +
-            `Прикрепленный файл: ${fileAttached}\n` +
+            `Комментарий по объекту: ${objectDetails || "Нет"}\n` +
             `Дата и время: ${date} в ${time}\n` +
             `Расчетная стоимость: ${price} ₽`;
 
@@ -170,10 +155,6 @@ document.addEventListener("DOMContentLoaded", () => {
             roomButtons[0].classList.add("active");
             selectedObject = "office";
             areaVal.textContent = "100";
-            if (uploadText) {
-                uploadText.textContent = "Прикрепить фото/видео (для точной сметы)";
-                uploadText.style.color = "var(--text-muted)";
-            }
             calculatePrice();
         })
         .catch(err => {
