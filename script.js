@@ -167,5 +167,5 @@ window.addEventListener("load", () => {
     setTimeout(() => {
         preloader.classList.add("is-hidden");
         setTimeout(() => preloader.remove(), 500);
-    }, 1350);
+    }, 1550);
 });
