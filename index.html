@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Чистый Квадрат — Премиальный клининг для вашего спокойствия</title>
-    <meta name="description" content="Профессиональная уборка квартир и домов в Москве. Рассчитайте стоимость онлайн за 10 секунд. Эко-средства, проверенные клинеры и страхование имущества.">
+    <title>Чистый Квадрат — Клининг для бизнеса в Москве</title>
+    <meta name="description" content="Профессиональный клининг для офисов, салонов, магазинов и складов. Смета за 15 минут, работа по SLA, фотоотчеты в реальном времени.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,15 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-line"></div>
+            <div class="preloader-checkmark">✨</div>
+            <div class="preloader-text">Проверяем чистоту...</div>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="header">
         <div class="container header-container">
@@ -25,9 +34,8 @@
             <nav class="nav" aria-label="Основная навигация">
                 <a href="#calculator">Рассчитать стоимость</a>
                 <a href="#advantages">Преимущества</a>
-                <a href="#services">Что входит</a>
             </nav>
-            <a href="#calculator" class="cta-btn-header">Заказать уборку</a>
+            <a href="#calculator" class="cta-btn-header">Рассчитать стоимость</a>
         </div>
     </header>
 
@@ -36,58 +44,76 @@
         <section class="hero-section">
             <div class="container hero-container">
                 <div class="hero-info">
-                    <span class="badge">Премиум клининг в Москве</span>
-                    <h1>Чистота и комфорт <br>в вашем доме без усилий</h1>
-                    <p class="hero-desc">Освободите время для важного, а уборку доверьте профессионалам. Используем гипоаллергенные эко-средства, бережно работаем с имуществом и заранее согласуем чек-лист уборки.</p>
+                    <span class="badge">Клининг для бизнеса в Москве</span>
+                    <h1>Чистота, которая работает на ваш бизнес</h1>
+                    <p class="hero-desc">Профессиональный клининг для офисов, салонов, магазинов, складов и производственных помещений.</p>
                     
                     <div class="features-mini">
                         <div class="feat-mini-item">
-                            <span class="feat-icon">🛡️</span>
-                            <span>Страховка до 10 млн ₽</span>
+                            <span class="feat-icon">⏱️</span>
+                            <span>Смета за 15 минут</span>
                         </div>
                         <div class="feat-mini-item">
-                            <span class="feat-icon">🌿</span>
-                            <span>Эко-средства</span>
+                            <span class="feat-icon">📄</span>
+                            <span>SLA и контроль качества</span>
+                        </div>
+                        <div class="feat-mini-item">
+                            <span class="feat-icon">👤</span>
+                            <span>Персональный менеджер</span>
+                        </div>
+                        <div class="feat-mini-item">
+                            <span class="feat-icon">📸</span>
+                            <span>Фотоотчеты в реальном времени</span>
                         </div>
                     </div>
                     <div class="hero-photo">
-                        <img src="assets/images/cleaning-premium-hero.jpg" alt="Светлая квартира после профессиональной уборки, эко-средства и инвентарь" loading="eager" decoding="async">
+                        <img src="assets/images/land_cleaning_approved_hero_FINAL.jpeg" alt="Профессиональный клининг для бизнеса, ноутбук, ваза с ветками на белом столе" loading="eager" decoding="async">
                     </div>
                 </div>
 
                 <!-- Interactive Calculator -->
                 <div class="calc-card" id="calculator">
-                    <h2>Расчет стоимости уборки</h2>
+                    <h2>Расчет стоимости клининга</h2>
                     
                     <form class="calc-form" id="cleaningForm">
-                        <!-- Room Selection -->
+                        <!-- Object Type Selection -->
                         <div class="form-group">
-                            <label class="group-title">Количество комнат</label>
-                            <div class="rooms-selector">
-                                <button type="button" class="room-btn active" data-rooms="1">1</button>
-                                <button type="button" class="room-btn" data-rooms="2">2</button>
-                                <button type="button" class="room-btn" data-rooms="3">3</button>
-                                <button type="button" class="room-btn" data-rooms="4">4</button>
-                                <button type="button" class="room-btn" data-rooms="5">5+</button>
+                            <label class="group-title">Тип помещения</label>
+                            <div class="rooms-selector object-selector">
+                                <button type="button" class="room-btn active" data-object="office">Офис</button>
+                                <button type="button" class="room-btn" data-object="salon">Салон</button>
+                                <button type="button" class="room-btn" data-object="store">Магазин</button>
+                                <button type="button" class="room-btn" data-object="warehouse">Склад</button>
                             </div>
                         </div>
 
                         <!-- Area Slider -->
                         <div class="form-group">
                             <div class="slider-header">
-                                <label for="areaRange" class="group-title">Площадь квартиры</label>
-                                <span class="slider-value"><strong id="areaVal">45</strong> м²</span>
+                                <label for="areaRange" class="group-title">Площадь помещения</label>
+                                <span class="slider-value"><strong id="areaVal">100</strong> м²</span>
                             </div>
-                            <input type="range" id="areaRange" name="area" min="20" max="200" value="45" class="range-slider">
+                            <input type="range" id="areaRange" name="area" min="30" max="1000" step="10" value="100" class="range-slider">
                         </div>
 
                         <!-- Service Type -->
                         <div class="form-group">
                             <label for="cleanType" class="group-title">Тип уборки</label>
                             <select id="cleanType" name="type" class="select-input">
-                                <option value="standard" data-factor="1.0">Поддерживающая уборка</option>
-                                <option value="deep" data-factor="1.6">Генеральная уборка</option>
-                                <option value="post-construction" data-factor="2.2">После ремонта</option>
+                                <option value="regular" data-factor="1.0">Регулярная уборка</option>
+                                <option value="deep" data-factor="1.8">Генеральная уборка</option>
+                                <option value="post-construction" data-factor="2.5">После ремонта</option>
+                            </select>
+                        </div>
+
+                        <!-- Frequency -->
+                        <div class="form-group">
+                            <label for="cleanFrequency" class="group-title">Периодичность</label>
+                            <select id="cleanFrequency" name="frequency" class="select-input">
+                                <option value="once" data-discount="1.0">Разовый выезд</option>
+                                <option value="weekly" data-discount="0.9">1 раз в неделю (скидка 10%)</option>
+                                <option value="biweekly" data-discount="0.8">2-3 раза в неделю (скидка 20%)</option>
+                                <option value="daily" data-discount="0.7">Ежедневно (скидка 30%)</option>
                             </select>
                         </div>
 
@@ -96,55 +122,65 @@
                             <label class="group-title">Дополнительные услуги</label>
                             <div class="extras-grid">
                                 <label class="extra-item">
-                                    <input type="checkbox" name="extra" value="windows" data-price="1200">
+                                    <input type="checkbox" name="extra" value="windows" data-price="4000">
                                     <span class="extra-box">
                                         <span class="extra-icon">🪟</span>
                                         <span class="extra-name">Мытье окон</span>
-                                        <span class="extra-price">+1 200 ₽</span>
+                                        <span class="extra-price">+4 000 ₽</span>
                                     </span>
                                 </label>
                                 <label class="extra-item">
-                                    <input type="checkbox" name="extra" value="oven" data-price="600">
+                                    <input type="checkbox" name="extra" value="carpet" data-price="3000">
                                     <span class="extra-box">
-                                        <span class="extra-icon">🍳</span>
-                                        <span class="extra-name">Духовка</span>
-                                        <span class="extra-price">+600 ₽</span>
+                                        <span class="extra-icon">🧹</span>
+                                        <span class="extra-name">Химчистка ковролина</span>
+                                        <span class="extra-price">+3 000 ₽</span>
                                     </span>
                                 </label>
                                 <label class="extra-item">
-                                    <input type="checkbox" name="extra" value="fridge" data-price="800">
+                                    <input type="checkbox" name="extra" value="outdoor" data-price="5000">
                                     <span class="extra-box">
-                                        <span class="extra-icon">🧊</span>
-                                        <span class="extra-name">Холодильник</span>
-                                        <span class="extra-price">+800 ₽</span>
+                                        <span class="extra-icon">🌳</span>
+                                        <span class="extra-name">Прилегающая территория</span>
+                                        <span class="extra-price">+5 000 ₽</span>
                                     </span>
                                 </label>
                                 <label class="extra-item">
-                                    <input type="checkbox" name="extra" value="balcony" data-price="1500">
+                                    <input type="checkbox" name="extra" value="disinfection" data-price="2000">
                                     <span class="extra-box">
-                                        <span class="extra-icon">☀️</span>
-                                        <span class="extra-name">Балкон</span>
-                                        <span class="extra-price">+1 500 ₽</span>
+                                        <span class="extra-icon">🧼</span>
+                                        <span class="extra-name">Дезинфекция</span>
+                                        <span class="extra-price">+2 000 ₽</span>
                                     </span>
                                 </label>
                             </div>
                         </div>
 
+                        <!-- File Upload (B2B Requirement) -->
+                        <div class="form-group">
+                            <label class="group-title">Фото или видео объекта</label>
+                            <label for="objectPhoto" class="file-upload-label">
+                                <span class="upload-icon">📸</span>
+                                <span class="upload-text" id="uploadText">Прикрепить фото/видео (для точной сметы)</span>
+                                <input type="file" id="objectPhoto" name="photo" accept="image/*,video/*" class="file-input" style="display: none;">
+                            </label>
+                        </div>
+
                         <!-- Total Price Display -->
                         <div class="price-display">
-                            <span class="price-label">Предварительная стоимость:</span>
-                            <span class="price-amount"><span id="totalPrice">2 900</span> ₽</span>
+                            <span class="price-label">Предварительный расчет:</span>
+                            <span class="price-amount"><span id="totalPrice">6 000</span> ₽</span>
                         </div>
 
                         <!-- Contact Details -->
                         <div class="contact-inputs">
                             <div class="input-row">
-                                <input type="text" name="name" placeholder="Ваше имя" required class="text-input">
+                                <input type="text" name="name" placeholder="Название компании / Ваше имя" required class="text-input">
                                 <input type="text" name="contact" placeholder="Телефон или Telegram" required class="text-input">
                             </div>
                             <div class="input-row">
-                                <input type="date" name="date" required class="text-input" aria-label="Дата уборки">
-                                <input type="time" name="time" required class="text-input" value="10:00" aria-label="Время уборки">
+                                <input type="date" name="date" required class="text-input" aria-label="Дата начала работ">
+                                <input type="time" name="time" required class="text-input" value="10:00" aria-label="Время начала работ">
                             </div>
                         </div>
 
@@ -156,7 +192,7 @@
                             </label>
                         </div>
 
-                        <button type="submit" class="submit-btn">Заказать расчет уборки</button>
+                        <button type="submit" class="submit-btn">Заказать расчет клининга</button>
                     </form>
                 </div>
             </div>
@@ -166,29 +202,29 @@
         <section class="advantages-section" id="advantages">
             <div class="container">
                 <div class="section-head">
-                    <h2>Почему нам доверяют уборку</h2>
-                    <p>Мы создали сервис, который сочетает в себе гостиничные стандарты чистоты и заботу о вашем доме.</p>
+                    <h2>Клининг, разработанный для вашего бизнеса</h2>
+                    <p>Сочетаем строгие стандарты чистоты, прозрачный менеджмент и гибкий график под любые коммерческие пространства.</p>
                 </div>
                 <div class="advantages-grid">
                     <div class="adv-card">
+                        <div class="adv-icon">⏱️</div>
+                        <h3>Смета за 15 минут</h3>
+                        <p>Сделаем предварительный расчет стоимости по фото или экспресс-описанию объекта. Выезд технолога для финальной оценки — бесплатно.</p>
+                    </div>
+                    <div class="adv-card">
+                        <div class="adv-icon">📄</div>
+                        <h3>SLA и контроль качества</h3>
+                        <p>Фиксируем в договоре чек-лист, график, зоны ответственности и стандарты чистоты. Работаем строго по SLA, вы видите прозрачный процесс контроля.</p>
+                    </div>
+                    <div class="adv-card">
                         <div class="adv-icon">👤</div>
-                        <h3>Проверенные клинеры</h3>
-                        <p>Команда проходит отбор, инструктаж и практику под руководством старшего специалиста. Для сложных задач заранее согласуем состав работ.</p>
+                        <h3>Персональный менеджер</h3>
+                        <p>Выделенный специалист всегда на связи: решает организационные вопросы, контролирует смены клинеров и готовит закрывающие документы.</p>
                     </div>
                     <div class="adv-card">
-                        <div class="adv-icon">🌿</div>
-                        <h3>Экологичные средства</h3>
-                        <p>Используем профессиональные средства и подбираем составы под помещение. Если дома есть дети, аллергики или животные, это лучше указать в заявке.</p>
-                    </div>
-                    <div class="adv-card">
-                        <div class="adv-icon">🛡️</div>
-                        <h3>Бережный процесс</h3>
-                        <p>Несем материальную ответственность. Все заказы застрахованы в «АльфаСтрахование» на случай случайного повреждения элементов интерьера.</p>
-                    </div>
-                    <div class="adv-card">
-                        <div class="adv-icon">🏆</div>
-                        <h3>Контроль качества</h3>
-                        <p>Если после уборки останутся замечания по согласованному чек-листу, команда вернется к ним и предложит удобный вариант решения.</p>
+                        <div class="adv-icon">📸</div>
+                        <h3>Фотоотчёты в реальном времени</h3>
+                        <p>Регулярные фото- и видеоотчеты о проделанной работе. Вы контролируете чистоту помещений, даже находясь вне объекта.</p>
                     </div>
                 </div>
             </div>

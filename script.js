@@ -7,22 +7,31 @@ document.addEventListener("DOMContentLoaded", () => {
     const areaRange = document.getElementById("areaRange");
     const areaVal = document.getElementById("areaVal");
     const cleanType = document.getElementById("cleanType");
+    const cleanFrequency = document.getElementById("cleanFrequency");
     const totalPriceEl = document.getElementById("totalPrice");
     const roomButtons = document.querySelectorAll(".room-btn");
     const extraCheckboxes = document.querySelectorAll("input[name='extra']");
     const submitBtn = form.querySelector(".submit-btn");
 
-    let selectedRooms = 1;
+    let selectedObject = "office";
 
     // Initialize calculator
     calculatePrice();
 
-    // Room Selection Handler
+    // Preloader handler
+    const preloader = document.getElementById("preloader");
+    if (preloader) {
+        setTimeout(() => {
+            preloader.classList.add("fade-out");
+        }, 1500);
+    }
+
+    // Facility Type Selection Handler
     roomButtons.forEach(btn => {
         btn.addEventListener("click", () => {
             roomButtons.forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            selectedRooms = parseInt(btn.getAttribute("data-rooms"));
+            selectedObject = btn.getAttribute("data-object");
             calculatePrice();
         });
     });
@@ -33,24 +42,53 @@ document.addEventListener("DOMContentLoaded", () => {
         calculatePrice();
     });
 
-    // Select Change Handler
+    // Select Change Handlers
     cleanType.addEventListener("change", calculatePrice);
+    cleanFrequency.addEventListener("change", calculatePrice);
 
     // Checkbox Change Handler
     extraCheckboxes.forEach(cb => {
         cb.addEventListener("change", calculatePrice);
     });
 
+    // File Input Handler
+    const fileInput = document.getElementById("objectPhoto");
+    const uploadText = document.getElementById("uploadText");
+    if (fileInput && uploadText) {
+        fileInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) {
+                uploadText.textContent = `Выбран файл: ${e.target.files[0].name}`;
+                uploadText.style.color = "var(--primary-hover)";
+            } else {
+                uploadText.textContent = "Прикрепить фото/видео (для точной сметы)";
+                uploadText.style.color = "var(--text-muted)";
+            }
+        });
+    }
+
     // Calculate Price Logic
     function calculatePrice() {
-        const basePrice = 1500;
-        const roomPrice = selectedRooms * 500;
-        const areaPrice = parseInt(areaRange.value) * 25;
+        // Base rate based on object type
+        let baseRate = 60; // default for office
+        if (selectedObject === "salon") {
+            baseRate = 80;
+        } else if (selectedObject === "store") {
+            baseRate = 70;
+        } else if (selectedObject === "warehouse") {
+            baseRate = 40;
+        }
+
+        const area = parseInt(areaRange.value);
+        let calculatedBase = area * baseRate;
         
-        // Get factor from selected option
-        const selectedOption = cleanType.options[cleanType.selectedIndex];
-        const factor = parseFloat(selectedOption.getAttribute("data-factor") || 1.0);
+        // Get factor from selected type option
+        const selectedTypeOption = cleanType.options[cleanType.selectedIndex];
+        const typeFactor = parseFloat(selectedTypeOption.getAttribute("data-factor") || 1.0);
         
+        // Get discount from selected frequency option
+        const selectedFreqOption = cleanFrequency.options[cleanFrequency.selectedIndex];
+        const freqDiscount = parseFloat(selectedFreqOption.getAttribute("data-discount") || 1.0);
+
         // Sum extras
         let extrasSum = 0;
         extraCheckboxes.forEach(cb => {
@@ -60,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Calculate total
-        const total = Math.round((basePrice + roomPrice + areaPrice) * factor) + extrasSum;
+        const total = Math.round(calculatedBase * typeFactor * freqDiscount) + extrasSum;
         
         // Format with space separator (e.g. 3 900)
         totalPriceEl.textContent = total.toLocaleString("ru-RU");
@@ -88,10 +126,19 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const extrasStr = extrasList.length > 0 ? extrasList.join(", ") : "Нет";
 
+        let objectName = "Офис";
+        if (selectedObject === "salon") objectName = "Салон";
+        else if (selectedObject === "store") objectName = "Магазин";
+        else if (selectedObject === "warehouse") objectName = "Склад";
+
+        const selectedFreqText = cleanFrequency.options[cleanFrequency.selectedIndex].text;
+        const fileAttached = fileInput && fileInput.files.length > 0 ? fileInput.files[0].name : "Нет";
+
         const message = 
-            `Заказ уборки: ${selectedOption}\n` +
-            `Параметры: ${selectedRooms}-комн. квартира, ${area} м²\n` +
+            `Заказ клининга для бизнеса: ${selectedOption}\n` +
+            `Параметры: ${objectName}, ${area} м², ${selectedFreqText}\n` +
             `Дополнительно: ${extrasStr}\n` +
+            `Прикрепленный файл: ${fileAttached}\n` +
             `Дата и время: ${date} в ${time}\n` +
             `Расчетная стоимость: ${price} ₽`;
 
@@ -116,13 +163,17 @@ document.addEventListener("DOMContentLoaded", () => {
             return res.json();
         })
         .then(data => {
-            alert(`Спасибо, ${name}! Ваша заявка успешно принята. Мы свяжемся с вами для подтверждения времени.`);
+            alert(`Спасибо, ${name}! Заявка отправлена. Мы свяжемся с вами для уточнения деталей и подтверждения даты.`);
             form.reset();
-            // Reset rooms to 1
+            // Reset object selector to office
             roomButtons.forEach(b => b.classList.remove("active"));
             roomButtons[0].classList.add("active");
-            selectedRooms = 1;
-            areaVal.textContent = "45";
+            selectedObject = "office";
+            areaVal.textContent = "100";
+            if (uploadText) {
+                uploadText.textContent = "Прикрепить фото/видео (для точной сметы)";
+                uploadText.style.color = "var(--text-muted)";
+            }
             calculatePrice();
         })
         .catch(err => {
